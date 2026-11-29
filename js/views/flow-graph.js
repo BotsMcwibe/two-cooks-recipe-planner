@@ -1,8 +1,8 @@
-import { escapeAttr, escapeHtml } from '../utils/catalog-ui.js?v=20261113g26';
-import { sentenceCase } from '../utils/text.js?v=20261113g26';
-import { prepPhaseIds, isPrepTagged } from '../utils/prep-phase.js?v=20261113g26';
-import { effectiveOven, isResource } from '../core/equipment.js?v=20261113g26';
-import { kitchenProfile } from '../core/kitchen-prefs.js?v=20261113g26';
+import { escapeAttr, escapeHtml } from '../utils/catalog-ui.js?v=20261113g27';
+import { sentenceCase } from '../utils/text.js?v=20261113g27';
+import { prepPhaseIds, isPrepTagged } from '../utils/prep-phase.js?v=20261113g27';
+import { effectiveOven, isResource } from '../core/equipment.js?v=20261113g27';
+import { kitchenProfile } from '../core/kitchen-prefs.js?v=20261113g27';
 
 /**
  * Flow graph for the cook page: a left-to-right dependency graph of the recipe's

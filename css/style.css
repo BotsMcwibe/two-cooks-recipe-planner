@@ -344,9 +344,47 @@ main.main-recipe {
 .cook-toggles {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 4px 0 12px;
 }
+
+.cook-focus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.cook-focus-btn .cook-focus-icon { flex-shrink: 0; display: block; }
+.cook-focus-btn .cook-focus-icon-exit { display: none; }
+.cook-focus-btn.is-on {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+.cook-focus-btn.is-on .cook-focus-icon-enter { display: none; }
+.cook-focus-btn.is-on .cook-focus-icon-exit { display: block; }
+.cook-focus-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) {
+  .cook-focus-btn:hover { background: var(--surface-2); }
+  .cook-focus-btn.is-on:hover { background: var(--primary-light); }
+}
+
+.cook-focus-wake {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.cook-focus-wake[hidden] { display: none !important; }
 
 .cook-portions {
   margin: 0 0 2px;
@@ -2201,6 +2239,75 @@ body.scroll-locked {
 .back-to-top:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (hover: hover) { .back-to-top:hover { background: var(--surface-2); } }
 @media print { .back-to-top { display: none; } }
+
+/* === Fokusläge (matlagning) === */
+html:fullscreen,
+html:-webkit-full-screen {
+  background: var(--bg);
+}
+
+body.cook-focus > header,
+body.cook-focus .shopping-sidebar,
+body.cook-focus .shopping-sidebar-backdrop,
+body.cook-focus .shopping-drawer-toggle,
+body.cook-focus .back-to-top,
+body.cook-focus #cooking-hero,
+body.cook-focus #cook-graph,
+body.cook-focus #cooking-nutrition,
+body.cook-focus .cook-note-wrap,
+body.cook-focus .scheduler-controls,
+body.cook-focus .cooking-meta-bar,
+body.cook-focus .overview-tags,
+body.cook-focus .overview-allergens,
+body.cook-focus .rs-control,
+body.cook-focus .rs-kitchen {
+  display: none !important;
+}
+
+body.cook-focus main.main-recipe {
+  padding-top: 8px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+body.cook-focus #cook-toggles {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 0 10px;
+  padding: 8px 0 10px;
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+  background: var(--surface);
+}
+
+body.cook-focus .cooking-title {
+  font-size: 1.45rem;
+  margin-bottom: 10px;
+}
+
+body.cook-focus .step-item {
+  padding: 14px 16px;
+}
+
+body.cook-focus .step-text {
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+body.cook-focus .step-number {
+  width: 26px;
+  height: 26px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  body.cook-focus .cooking-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Steps first on a phone so you can cook without scrolling past the list. */
+  body.cook-focus .cooking-main { order: -1; }
+  body.cook-focus .cooking-sidebar { margin-top: 20px; }
+}
 
 /* === Kryddskåpet (#kryddor) === */
 main.main-spices {

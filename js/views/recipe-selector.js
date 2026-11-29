@@ -33,6 +33,16 @@ export class RecipeChrome {
         <label><input type="checkbox" id="prep-first-toggle" ${opts.prepFirst ? 'checked' : ''}> Preppa först</label>
         <label><input type="checkbox" id="cooks-toggle" ${opts.cooks === 2 ? 'checked' : ''}> 2 kockar</label>
       </div>
+      <button type="button" class="cook-focus-btn" data-cook-focus-toggle aria-pressed="false" title="Fokusläge: helskärm och skärmen hålls tänd">
+        <svg class="cook-focus-icon cook-focus-icon-enter" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="cook-focus-icon cook-focus-icon-exit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cook-focus-label">Fokusläge</span>
+      </button>
+      <span class="cook-focus-wake" data-cook-focus-wake hidden>Skärmen hålls tänd</span>
     `);
   }
 

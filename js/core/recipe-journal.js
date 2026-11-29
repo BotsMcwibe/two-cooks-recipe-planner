@@ -24,7 +24,7 @@
  *
  * Fires `journalchange` on window ({ detail: { key } }) after any change.
  */
-import { touchPref } from './prefs-meta.js?v=20261113g26';
+import { touchPref } from './prefs-meta.js?v=20261113g27';
 
 export const JOURNAL_KEYS = {
   cookLog: 'yessy.cookLog.v1',

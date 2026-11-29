@@ -1,3 +1,11 @@
+## 2026-11-30 — Fokusläge on the cook page (?v=20261113g27)
+
+- Matlagning (`#cook/<id>`) has a "Fokusläge" pill next to Preppa först / 2 kockar
+- On: requests document fullscreen (with webkit fallback) and a screen wake lock so the phone stays on; a body class hides the site header, shopping chrome, hero, flow graph, nutrition and status controls so the steps (and ingredients) stay in view, with slightly larger step text
+- The toggle sticks to the top as "Avsluta fokus"; "Skärmen hålls tänd" appears while the wake lock is held
+- Exits on the button, Esc, leaving fullscreen, or leaving the `#cook` route; the wake lock is re-acquired when the tab becomes visible again
+- iPhone Safari has no document fullscreen — the focus layout and wake lock still apply; each API is best-effort and the mode is not persisted across reloads
+
 ## 2026-11-13 — Skafferiet: Har hemma (?v=20261113g22)
 
 - `#skafferi` gets a "Har hemma" part above the existing "Tål inte"/Gravplatsen grid: chips of what you have, "Föreslagna basvaror" (Vanligast + Fler vanliga) with one-tap tiles, "Lägg till alla vanliga" (skips färskvaror ägg/mjölk) and "Lägg till annan vara" for any ingredient

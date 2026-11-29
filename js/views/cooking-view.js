@@ -1,10 +1,10 @@
-import { likelyHave, HAVE_BADGE } from '../core/pantry-have.js?v=20261113g26';
-import { Scheduler } from '../models/scheduler.js?v=20261113g26';
-import { RecipeGraph } from '../core/recipe-graph.js?v=20261113g26';
-import { equipmentItemName, equipmentSummary, isResource, nodeEquipmentHtml, servingItems, stepHeatHtml } from '../core/equipment.js?v=20261113g26';
-import { kitchenProfile } from '../core/kitchen-prefs.js?v=20261113g26';
+import { likelyHave, HAVE_BADGE } from '../core/pantry-have.js?v=20261113g27';
+import { Scheduler } from '../models/scheduler.js?v=20261113g27';
+import { RecipeGraph } from '../core/recipe-graph.js?v=20261113g27';
+import { equipmentItemName, equipmentSummary, isResource, nodeEquipmentHtml, servingItems, stepHeatHtml } from '../core/equipment.js?v=20261113g27';
+import { kitchenProfile } from '../core/kitchen-prefs.js?v=20261113g27';
 import { formatNiceAmount } from '../utils/helpers.js';
-import { formatStepInputText, producerMap } from '../utils/derived-inputs.js?v=20261113g26';
+import { formatStepInputText, producerMap } from '../utils/derived-inputs.js?v=20261113g27';
 import {
   allergenLabel,
   difficultyLabel,
@@ -12,11 +12,11 @@ import {
   escapeAttr,
   escapeHtml,
   starHtml,
-} from '../utils/catalog-ui.js?v=20261113g26';
-import { imgFailed, isPhotoMissing, recordPhotoFailure, recordPhotoSuccess } from '../utils/photo-fallback.js?v=20261113g26';
-import * as UserState from '../core/user-recipe-state.js?v=20261113g26';
-import { bindStatusControls, kitchenMarkHtml, refreshStatusControls, statusControlHtml } from './recipe-status-ui.js?v=20261113g26';
-import { joinStepParts, sentenceCase } from '../utils/text.js?v=20261113g26';
+} from '../utils/catalog-ui.js?v=20261113g27';
+import { imgFailed, isPhotoMissing, recordPhotoFailure, recordPhotoSuccess } from '../utils/photo-fallback.js?v=20261113g27';
+import * as UserState from '../core/user-recipe-state.js?v=20261113g27';
+import { bindStatusControls, kitchenMarkHtml, refreshStatusControls, statusControlHtml } from './recipe-status-ui.js?v=20261113g27';
+import { joinStepParts, sentenceCase } from '../utils/text.js?v=20261113g27';
 
 /**
  * Cooking view - rich recipe page with hero, meta, ingredients, nutrition,
