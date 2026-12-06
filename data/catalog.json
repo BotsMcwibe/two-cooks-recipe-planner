@@ -5587,5 +5587,26 @@
     "difficulty": "easy",
     "totalMinutes": 32,
     "searchText": "pärlcouscous räkbowl kungsräkor avokado zucchini koriandervinägrett tex-mex spenat citron chili vitvinsvinäger fusion"
+  },
+  {
+    "id": "pralinask_fyra_smaker",
+    "source": "egen",
+    "createdAt": 1796572800,
+    "name": "Pralinask: fyra smaker i samma gjutning",
+    "tags": [
+      "master",
+      "dessert",
+      "protein:vegetarian"
+    ],
+    "basePortions": 48,
+    "scalable": false,
+    "cuisine": "scandinavian",
+    "allergens": [
+      "dairy",
+      "egg"
+    ],
+    "difficulty": "hard",
+    "searchText": "48 praliner 12 av varje julgodis pralinask choklad tryffel smörkola hallon kaffe lime fläder citron saffran hantverk",
+    "totalMinutes": 308
   }
 ]

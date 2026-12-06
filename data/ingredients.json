@@ -82,6 +82,54 @@
     }
   },
   "ingredients": {
+    "dark_couverture": {
+      "name": "Mörk choklad (couverture)",
+      "tags": [
+        "other"
+      ]
+    },
+    "white_chocolate": {
+      "name": "Vit choklad",
+      "tags": [
+        "other"
+      ]
+    },
+    "frozen_raspberries": {
+      "name": "Frysta hallon",
+      "tags": [
+        "fruit"
+      ]
+    },
+    "muscovado_light": {
+      "name": "Ljust muscovadosocker",
+      "tags": [
+        "other"
+      ]
+    },
+    "glucose_syrup": {
+      "name": "Glykossirap",
+      "tags": [
+        "other"
+      ]
+    },
+    "vanilla_sugar": {
+      "name": "Vaniljsocker",
+      "tags": [
+        "other"
+      ]
+    },
+    "fine_ground_coffee": {
+      "name": "Finmalet kaffe",
+      "tags": [
+        "other"
+      ]
+    },
+    "elderflower_cordial": {
+      "name": "Koncentrerad flädersaft",
+      "tags": [
+        "fruit"
+      ]
+    },
     "adobo_spice_mix": {
       "name": "Adobokrydda",
       "tags": [

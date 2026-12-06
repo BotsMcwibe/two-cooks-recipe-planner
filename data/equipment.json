@@ -33,6 +33,54 @@
     "wash": "Samma kärl, diska ur den först"
   },
   "types": {
+    "pralinform": {
+      "label": "Pralinform",
+      "kind": "tool",
+      "forms": {
+        "indef": "en pralinform",
+        "bare": "pralinform",
+        "noun": "pralinform",
+        "def": "pralinformen",
+        "pl": "pralinformar",
+        "pldef": "pralinformarna"
+      }
+    },
+    "chokladskrapa": {
+      "label": "Chokladskrapa",
+      "kind": "tool",
+      "forms": {
+        "indef": "en chokladskrapa",
+        "bare": "chokladskrapa",
+        "noun": "chokladskrapa",
+        "def": "chokladskrapan",
+        "pl": "chokladskrapor",
+        "pldef": "chokladskraporna"
+      }
+    },
+    "digital_termometer": {
+      "label": "Digital termometer",
+      "kind": "tool",
+      "forms": {
+        "indef": "en digital termometer",
+        "bare": "digital termometer",
+        "noun": "termometer",
+        "def": "termometern",
+        "pl": "termometrar",
+        "pldef": "termometrarna"
+      }
+    },
+    "spritspase": {
+      "label": "Spritspåse",
+      "kind": "tool",
+      "forms": {
+        "indef": "en spritspåse",
+        "bare": "spritspåse",
+        "noun": "spritspåse",
+        "def": "spritspåsen",
+        "pl": "spritspåsar",
+        "pldef": "spritspåsarna"
+      }
+    },
     "kastrull_liten": {
       "label": "Liten kastrull",
       "kind": "stovetop",
