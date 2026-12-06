@@ -329,3 +329,14 @@ When both `node.image` and `images.byNode[nodeId]` exist, **`images.byNode` wins
 
 Converters must **omit** `nutrition` when HF data fails the sanity gate in `recipes/docs/hf-to-graph-conversion.md` §6.1 (e.g. servingSize &lt; 80 g, absurd kcal). The UI already hides a missing strip.
 
+
+### Whole heads sized by weight
+
+Use input unit `g_helt_huvud` when a recipe needs one intact vegetable head
+regardless of portion count. The authored amount is its approximate base
+weight in grams. Scaling changes the weight, not the shopping unit count.
+Use ordinary `huvud` when a fractional head is appropriate.
+
+An input with `drained: true` still contributes to the equipment fill and
+shopping quantities. The equipment checker excludes it from retained volume
+when following the resulting ingredient into later steps.

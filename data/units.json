@@ -11,6 +11,12 @@
     "baseUnit": "g",
     "conversionFactor": 1
   },
+  "g_helt_huvud": {
+    "name": "gram per helt huvud",
+    "type": "weight",
+    "baseUnit": "g",
+    "conversionFactor": 1
+  },
   "kg": {
     "name": "kilogram",
     "type": "weight",

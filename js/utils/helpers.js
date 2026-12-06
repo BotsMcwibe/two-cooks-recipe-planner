@@ -37,6 +37,13 @@ export function deepClone(obj) {
 }
 
 export function formatNiceAmount(amount, unitAbbr) {
+  if (unitAbbr === 'g_helt_huvud') {
+    if (!(amount > 0)) return '0 huvud';
+    const weight = amount >= 1000
+      ? `${(amount / 1000).toLocaleString('sv-SE', { maximumFractionDigits: 1 })} kg`
+      : `${Math.max(1, Math.round(amount / 10) * 10)} g`;
+    return `1 helt huvud (ca ${weight})`;
+  }
   const tiny = ['nypa', 'skvätt', 'klick', 'tsk', 'msk'];
   const isCount = ['st', 'pkt', 'burk', 'kruka', 'huvud', 'skiva'].includes(unitAbbr);
   let rounded = amount;
@@ -48,6 +55,10 @@ export function formatNiceAmount(amount, unitAbbr) {
     rounded = Math.round(amount * 10) / 10;
   } else {
     rounded = Math.round(amount * 100) / 100;
+  }
+  // A positive dash of spice or a partial ingredient must not display as zero.
+  if (amount > 0 && rounded === 0) {
+    return `${amount.toLocaleString('sv-SE', { maximumSignificantDigits: 2 })} ${unitAbbr}`.trim();
   }
   const toFraction = (val) => {
     if (Math.abs(val - Math.floor(val) - 0.5) < 1e-9) {

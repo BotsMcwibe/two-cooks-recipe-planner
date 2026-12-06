@@ -163,12 +163,13 @@ export class Recipe {
     this.id = this.outputIngredient ? this.outputIngredient.id : null;
   }
 
+  // Keep the ingredient graph exact; round only when showing amounts.
   scaleRecipe(scaleFactor) {
     const scaledRecipe = new Recipe(
       this.name,
       this.inputs.map(input => ({
         ingredient: input.ingredient,
-        amount: this.scaleAmount(input.amount, scaleFactor),
+        amount: input.amount * scaleFactor,
         unit: input.unit
       })),
       this.outputIngredient,
@@ -184,18 +185,6 @@ export class Recipe {
     scaledRecipe.basePortions = this.basePortions;
     copyEquipmentFields(this, scaledRecipe);
     return scaledRecipe;
-  }
-
-  scaleAmount(amount, scaleFactor) {
-    const scaled = amount * scaleFactor;
-    if (Math.abs(scaled - 0.25) < 0.1) return 0.25;
-    if (Math.abs(scaled - 0.5) < 0.1) return 0.5;
-    if (Math.abs(scaled - 0.75) < 0.1) return 0.75;
-    if (Math.abs(scaled - 1.5) < 0.1) return 1.5;
-    if (Math.abs(scaled - 2.5) < 0.1) return 2.5;
-    if (scaled < 1) return Math.round(scaled * 100) / 100;
-    if (scaled < 10) return Math.round(scaled * 10) / 10;
-    return Math.round(scaled);
   }
 
   /**

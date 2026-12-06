@@ -42,7 +42,7 @@
         }
       ],
       "tips": [
-        "Snabbare med vattenkokare: koka upp vattnet där och häll över i grytan."
+        "Välj en gryta där hela huvudet ryms och lämna plats för kålen när du fyller på vattnet. Koka gärna upp vattnet snabbare i vattenkokare."
       ],
       "devNotes": [
         "Uppkokningen är en egen rotnode så den startar som steg 1 medan kålstocken skärs ur. 4 l vatten så att ett helt kålhuvud på ca 2 kg täcks; gryta (5 l) i stället för stor kastrull (4 l) av samma skäl. wait 12 enligt stegtexten (ca 10–12 min)."
@@ -55,12 +55,12 @@
       "inputs": [
         {
           "id": "white_cabbage",
-          "amount": 1,
-          "unit": "huvud"
+          "amount": 1900,
+          "unit": "g_helt_huvud"
         }
       ],
       "steps": [
-        "Ta bort eventuella fula ytterblad från {{white_cabbage}}. Till 6 portioner behövs ett huvud på ca 1,8–2 kg.",
+        "Ta bort eventuella fula ytterblad från {{white_cabbage}}. Använd ett helt huvud i den storlek som anges för ditt portionsantal.",
         "Skär runt stocken med en spetsig kniv, ca 6–8 cm djupt, och dra ut den så att bladen lossnar lättare när kålen kokar."
       ],
       "duration": 4,
@@ -75,7 +75,7 @@
         }
       ],
       "tips": [
-        "Välj ett stort, löst vitkålshuvud med stora ytterblad. Ett hårt, kompakt huvud ger mindre blad som spricker lättare."
+        "Välj ett löst vitkålshuvud med hela ytterblad. Ett hårt, kompakt huvud ger mindre blad som spricker lättare."
       ]
     },
     {
@@ -91,13 +91,14 @@
         {
           "id": "kaldolmar_graddsas_potatismos__boiling_water",
           "amount": 1,
-          "unit": "st"
+          "unit": "st",
+          "drained": true
         }
       ],
       "steps": [
         "Sänk ner {{kaldolmar_graddsas_potatismos__cored_cabbage}} med snittytan nedåt i {{kaldolmar_graddsas_potatismos__boiling_water}} och låt sjuda på medelhög värme.",
         "Lossa de yttre bladen ett i taget med en gaffel och en tång när de blivit mjuka och böjliga, efter ca 2–3 min per blad. Vänd huvudet om bladen inne i kålen lossnar sämre.",
-        "Lyft upp bladen och låt rinna av i {{eq:durkslag_1}}. Fortsätt tills du har ca 4 hela blad per portion (22–24 blad till 6 portioner)."
+        "Lyft upp bladen och låt rinna av i {{eq:durkslag_1}}. Fortsätt tills du har ca 4 hela blad per portion."
       ],
       "duration": 22,
       "wait": 0,
@@ -120,7 +121,7 @@
         "Strimla den kål som blir över och lägg den i botten på ugnsformen, eller spara den till kålsoppa eller pytt."
       ],
       "devNotes": [
-        "Kokvattnet kommer från kaldolmar_graddsas_potatismos__boiling_water (1 st), så det inte räknas in i dolmarnas volym. Lossandet av bladen är aktivt arbete (2–3 min per blad, flera blad i taget), därför duration 22 och ingen wait."
+        "Kokvattnet kommer från kaldolmar_graddsas_potatismos__boiling_water (1 st), och markeras som avrunnet så det räknas in i grytans volym men inte i dolmarna. Lossandet av bladen är aktivt arbete (2–3 min per blad, flera blad i taget), därför duration 22 och ingen wait."
       ]
     },
     {
