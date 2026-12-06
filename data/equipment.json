@@ -605,6 +605,19 @@
         "pldef": "vattenkokarna"
       }
     },
+    "tandpetare": {
+      "label": "Tandpetare",
+      "kind": "tool",
+      "exclusive": false,
+      "forms": {
+        "indef": "en tandpetare",
+        "bare": "tandpetare",
+        "noun": "tandpetare",
+        "def": "tandpetaren",
+        "pl": "tandpetare",
+        "pldef": "tandpetarna"
+      }
+    },
     "servering_tallrik": {
       "label": "Tallrikar",
       "kind": "serving",

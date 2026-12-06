@@ -36,9 +36,13 @@
  *
  * Errors: oven-use, eq-unknown-type, eq-bad-field, eq-after-dangling, eq-ref-type, eq-overlap, eq-held,
  *         oven-slots, oven-temp, oven-no-resource, heat-invalid, heat-no-stovetop, eq-serving, eq-placeholder, board-raw-reuse
- * Warnings: pan-too-small, stovetop-no-heat, reuse-transition, burners, eq-unlinked, board-raw-no-separate, stekpanna-liquid
+ * Warnings: pan-too-small, stovetop-no-heat, reuse-transition, burners, eq-unlinked, board-raw-no-separate, stekpanna-liquid, boil-water-late
  *   stekpanna-liquid: ≥ 3 dl liquid simmered/boiled in a stekpanna → suggest traktorpanna (deep, lid, ~4 l);
  *     silenced by `confirmed: true` on the entry (the user approved this vessel choice)
+ *   boil-water-late: a 'koka upp' / boil-water heat-up is not the first step of a root node
+ *     (or sits downstream of other prep). Water for blanching, pasta or potatoes should start
+ *     as early as possible, ideally as step 1, so other prep can run while it heats
+ *     (hf-to-graph-conversion.md §4.1).
  *
  * Timing for oven/burner concurrency uses an as-soon-as-possible schedule over inputs + equipment.after
  * (end = start + duration + wait). Add `after` on the equipment entry to serialise two oven loads.
@@ -61,7 +65,7 @@ export const DEFAULT_KITCHEN = { ovenTrays: 2, ovenFan: false };
 export const MAX_BURNERS = 4;
 export const ERROR_TYPES = ['eq-unknown-type', 'eq-bad-field', 'eq-after-dangling', 'eq-ref-type', 'eq-overlap', 'eq-held',
   'oven-slots', 'oven-temp', 'oven-no-resource', 'oven-use', 'heat-invalid', 'heat-no-stovetop', 'eq-serving', 'eq-placeholder', 'board-raw-reuse'];
-export const WARNING_TYPES = ['pan-too-small', 'stovetop-no-heat', 'reuse-transition', 'burners', 'eq-unlinked', 'board-raw-no-separate', 'stekpanna-liquid'];
+export const WARNING_TYPES = ['pan-too-small', 'stovetop-no-heat', 'reuse-transition', 'burners', 'eq-unlinked', 'board-raw-no-separate', 'stekpanna-liquid', 'boil-water-late'];
 // Liquids that make a sauce/stew in the pan (stekpanna-liquid). Bouillon cubes count via the water they come with.
 const LIQUID_IDS = new Set(['cooking_cream', 'whipping_cream', 'creme_fraiche', 'sour_cream', 'canned_tomatoes', 'passata', 'coconut_milk', 'milk', 'water', 'red_wine_sauce', 'mornay_sauce']);
 const SIMMER_RE = /sjud|puttra|koka|reducera|under lock/i;
@@ -363,6 +367,32 @@ function checkRecipe(mid, data, ctx) {
     const live = burners.filter(x => x.s <= o.s && x.e > o.s);
     if (live.length > MAX_BURNERS) add('warning', 'burners', o.id, `${live.length} stovetop nodes at once at t=${o.s} min`);
   }
+
+  // Boil-water heat-up should be the first step of a root node (§4.1): other prep can
+  // then run while the water comes to a boil. "Koka upp {{rice}}, {{water}}" (food started
+  // in the same sentence) is not a standalone heat-up and is ignored.
+  const isBoilWaterStep = (step) => {
+    // Standalone pot/kettle of water: "Koka upp saltat vatten", "Koka upp {{water}} i
+    // kastrullen", "Koka upp kastrullen med saltat vatten". Not "tillsätt vatten och koka upp"
+    // in a sauce, stew, soup or risotto.
+    if (!/koka upp(?:\s+\{\{water\}\}(?:\s+med\s+\{\{salt\}\})?|\s+saltat vatten|\s+vatten\b|\s+\{\{eq:[^}]+\}\} med (?:saltat )?vatten|\s+\{\{eq:[^}]+\}\} med \{\{water\}\})/i.test(step)) return false;
+    if (/koka upp \{\{(?!water|salt|eq:)[^}]+\}/i.test(step)) return false;
+    return true;
+  };
+  for (const n of local) {
+    const steps = n.steps || [];
+    const idx = steps.findIndex(isBoilWaterStep);
+    if (idx < 0) continue;
+    const derivedIns = (n.inputs || []).filter(i => byId.has(i.id));
+    const lateStep = idx > 0;
+    const notRoot = derivedIns.length > 0;
+    if (!lateStep && !notRoot) continue;
+    const why = [];
+    if (lateStep) why.push(`"koka upp" is step ${idx + 1}, not the first step of the node`);
+    if (notRoot) why.push(`sits downstream of ${derivedIns.map(i => i.id).join(', ')}`);
+    add('warning', 'boil-water-late', n.id, `boil-water heat-up should be the first step of a root node so other prep can run while the water heats (${why.join('; ')})`);
+  }
+
   return problems;
 }
 
