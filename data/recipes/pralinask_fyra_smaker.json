@@ -2,43 +2,88 @@
   "masterId": "pralinask_fyra_smaker",
   "source": "egen",
   "createdAt": 1796572800,
-  "basePortions": 48,
+  "basePortions": 54,
   "time": {
-    "totalMin": 308,
-    "activeMin": 121,
+    "totalMin": 338,
+    "activeMin": 133,
     "computedFrom": "graph"
   },
   "sharedPrep": [],
   "nodes": [
     {
-      "id": "pralinask_fyra_smaker__shells",
-      "name": "Temperera och gjut alla skal",
-      "outputName": "Gjutna mörka skal och sparad lockchoklad",
+      "id": "pralinask_fyra_smaker__temper",
+      "name": "Temperera skalchokladen i vattenbad",
+      "outputName": "Tempererad skalchoklad",
       "inputs": [
         {
-          "id": "dark_couverture",
-          "amount": 750,
+          "id": "dark_couverture_55",
+          "amount": 850,
           "unit": "g"
         }
       ],
       "steps": [
-        "Putsa två helt torra {{eq:pralinformar|pl}} med sammanlagt 48 fack. Dela in facken i fyra grupper om tolv. Märk formarnas kanter så att du kan skilja smakerna åt.",
-        "Temperera {{dark_couverture}} enligt förpackningen. Som riktmärke för mörk couverture: smält i korta intervaller i {{eq:mikro|def}}, rör ned en del finhackad osmält choklad, kyl under omrörning till ca 27 °C och värm försiktigt upp igen till 31–32 °C. Kontrollera med {{eq:digital_termometer}} och prova en tunn strykning på bakplåtspapper. Den ska stelna jämnt, utan ränder.",
-        "Fyll den första av {{eq:pralinformar|pldef}} med tempererad choklad, knacka ur luftbubblor och vänd den upp och ned över {{eq:chokladskal|def}} så överskottet rinner tillbaka. Skrapa ytan plan med {{eq:chokladskrapa}}. Upprepa med den andra medan chokladen håller arbetstemperatur.",
-        "När chokladen slutat droppa, vänd formarna rätt och låt skalen stelna tills de är fasta. Spara all ren choklad som runnit tillbaka till de gemensamma locken."
+        "Putsa och torka tre {{eq:pralinformar|pl}} med 18 fack vardera. Märk alla 18 fack i den första för kola. I den andra märker du två rader för hallon–kaffe, i den tredje två rader för lime–fläder. Den sista raden i vardera av dem blir citron–saffran. Väg upp 850 g {{dark_couverture_55}}. Lägg 50 g åt sidan till lockningen. Dela resterande 800 g i ca 535 g att smälta och 265 g torra chokladknappar att kyla med.",
+        "Häll ett par centimeter vatten i {{eq:vattenbad}} och låt det sjuda svagt. Sätt {{eq:chokladskal}} ovanpå utan att skålens botten nuddar vattnet. Smält de 535 g choklad under omrörning till 48–50 °C. Använd en digital kökstermometer. Mät i den omrörda chokladen med {{eq:digital_termometer|def}} helt torr och utan att spetsen nuddar botten.",
+        "Lyft av {{eq:chokladskal|def}} och torka undersidan. Tillsätt de återstående 265 g chokladknapparna gradvis under omrörning; pausa om knappar blir kvar hela. Fortsätt röra tills chokladen når 27 °C. Ta bort eventuella bitar som inte har smält med ett torrt redskap. Det behövs inget kylvatten: låt bunken stå på bänken och rör.",
+        "Sätt {{eq:chokladskal|def}} kort över vattenbadet igen och rör upp till 31–32 °C, gärna nära 31 °C. Lyft av, torka undersidan och provstryk lite på bakplåtspapper. Gjut först när provet stelnar jämnt inom några minuter. Håll vatten, stänk och ånga borta från chokladen hela tiden."
       ],
-      "duration": 28,
-      "wait": 25,
+      "duration": 23,
+      "wait": 0,
       "tags": [],
       "equipment": [
         {
           "type": "pralinform",
           "ref": "pralinformar",
-          "count": 2
+          "count": 3
         },
         {
           "type": "skal_stor",
           "ref": "chokladskal"
+        },
+        {
+          "type": "digital_termometer",
+          "ref": "digital_termometer"
+        },
+        {
+          "type": "kastrull_medelstor",
+          "ref": "vattenbad"
+        }
+      ],
+      "tips": [
+        "Callebaut 811 har bättre flyt än den tjockare 70,5-procentiga chokladen. Gjut alla tre formar med 811 och spara 70,5 % till hallon–kaffe.",
+        "Osäker på hur stora facken är? Väg hur mycket vatten som ryms i ett tomt fack och torka formen helt efteråt. Receptet räknar grovt med runt 10 g fyllning per pralin; vattenvikten är bara ett mått på volymen. Lämna 2–3 mm till locket oavsett storlek."
+      ],
+      "heat": "medellåg"
+    },
+    {
+      "id": "pralinask_fyra_smaker__cast",
+      "name": "Gjut alla tre formar",
+      "outputName": "Nygjutna skal och sparad lockchoklad",
+      "inputs": [
+        {
+          "id": "pralinask_fyra_smaker__temper",
+          "amount": 1,
+          "unit": "st"
+        }
+      ],
+      "steps": [
+        "Ta en av {{eq:pralinformar|pldef}} i taget: fyll facken med {{pralinask_fyra_smaker__temper}}, knacka lätt för att få ut luftbubblor, vänd den över {{eq:chokladskal|def}} och låt överskottet rinna tillbaka. Skrapa öppningarna rena med {{eq:chokladskrapa}}. Rör om och kontrollera att chokladen håller 31–32 °C innan du går vidare till nästa. Värm kort över vattenbadet vid behov.",
+        "Vänd formarna rätt när det slutat droppa. Spara all ren choklad som runnit ur till locken; låt den stelna övertäckt i rumstemperatur."
+      ],
+      "duration": 12,
+      "wait": 0,
+      "tags": [],
+      "equipment": [
+        {
+          "type": "pralinform",
+          "ref": "pralinformar",
+          "count": 3,
+          "transition": "keep"
+        },
+        {
+          "type": "skal_stor",
+          "ref": "chokladskal",
+          "transition": "keep"
         },
         {
           "type": "chokladskrapa",
@@ -46,16 +91,47 @@
         },
         {
           "type": "digital_termometer",
-          "ref": "digital_termometer"
+          "ref": "digital_termometer",
+          "transition": "keep"
         },
         {
-          "type": "mikro",
-          "ref": "mikro"
+          "type": "kastrull_medelstor",
+          "ref": "vattenbad",
+          "transition": "keep"
         }
       ],
       "tips": [
-        "750 g är arbetsmängden för skal och lock tillsammans i normalstora formar, inte mängden som fastnar på pralinerna. Gjut en form i taget och återanvänd överskottet.",
-        "Har du färre än 48 fack behöver du gjuta, fylla, locka och ta ur pralinerna i flera omgångar. Den här planen utgår från att alla skal kan stå kvar i sina formar samtidigt."
+        "850 g är arbetsmängden för skal och lock tillsammans, inte mängden som fastnar. Börja gärna med ett provfack om formarna är djupa eller oprövade. Är en form mjuk, håll den plan med en bricka när du fyller; stötta den även när du tömmer och skrapar."
+      ],
+      "heat": "medellåg"
+    },
+    {
+      "id": "pralinask_fyra_smaker__shells",
+      "name": "Låt skalen stelna",
+      "outputName": "Fasta mörka skal och sparad lockchoklad",
+      "inputs": [
+        {
+          "id": "pralinask_fyra_smaker__cast",
+          "amount": 1,
+          "unit": "st"
+        }
+      ],
+      "steps": [
+        "Låt {{pralinask_fyra_smaker__cast}} stå torrt och svalt i formarna. Börja med fyllningarna medan skalen stelnar. Fortsätt först när skalen är fasta; de kan också stå över natten om du vill dela upp arbetet."
+      ],
+      "duration": 1,
+      "wait": 35,
+      "tags": [],
+      "equipment": [
+        {
+          "type": "pralinform",
+          "ref": "pralinformar",
+          "count": 3,
+          "transition": "keep"
+        }
+      ],
+      "tips": [
+        "Ställtiden är en uppskattning. Svala, fasta skal är viktigare än antalet minuter på timern."
       ]
     },
     {
@@ -65,42 +141,42 @@
       "inputs": [
         {
           "id": "butter",
-          "amount": 25,
+          "amount": 38,
           "unit": "g"
         },
         {
           "id": "whipping_cream",
-          "amount": 40,
+          "amount": 56,
           "unit": "g"
         },
         {
           "id": "syrup",
-          "amount": 25,
+          "amount": 38,
           "unit": "g"
         },
         {
           "id": "glucose_syrup",
-          "amount": 12,
+          "amount": 19,
           "unit": "g"
         },
         {
           "id": "sugar",
-          "amount": 25,
+          "amount": 38,
           "unit": "g"
         },
         {
           "id": "muscovado_light",
-          "amount": 12,
+          "amount": 19,
           "unit": "g"
         },
         {
           "id": "vanilla_sugar",
-          "amount": 0.5,
+          "amount": 0.75,
           "unit": "tsk"
         },
         {
           "id": "salt",
-          "amount": 0.5,
+          "amount": 0.75,
           "unit": "krm"
         }
       ],
@@ -121,11 +197,12 @@
           "type": "digital_termometer",
           "ref": "digital_termometer",
           "transition": "wash",
-          "after": "pralinask_fyra_smaker__shells"
+          "after": "pralinask_fyra_smaker__cast"
         }
       ],
       "tips": [
-        "Diska termometern efter chokladen. Innan den används till temperering igen måste den vara ren och helt torr."
+        "Diska termometern efter chokladen. Innan den används till temperering igen måste den vara ren och helt torr.",
+        "Om kolan hinner bli för fast innan du fyller: mjuka upp den försiktigt över ett ljummet vattenbad och kontrollera temperaturen igen. Spritsa inte varm kola i skalen."
       ]
     },
     {
@@ -135,12 +212,12 @@
       "inputs": [
         {
           "id": "frozen_raspberries",
-          "amount": 65,
+          "amount": 80,
           "unit": "g"
         },
         {
           "id": "sugar",
-          "amount": 12,
+          "amount": 18,
           "unit": "g"
         },
         {
@@ -150,7 +227,7 @@
         }
       ],
       "steps": [
-        "Låt {{frozen_raspberries}}, {{sugar}} och lite saft från {{lemon}} koka ordentligt i minst en minut. Koka sedan tills hallonen mosats, sila kärnorna och låt purén svalna. Ta ca 40 g puré till nästa steg, spara eventuellt överskott."
+        "Låt {{frozen_raspberries}}, {{sugar}} och ca 5 g saft från {{lemon}} koka ordentligt i minst en minut. Koka sedan tills hallonen mosats, sila kärnorna och låt purén svalna. Ta 47 g puré till nästa steg, spara eventuellt överskott."
       ],
       "duration": 8,
       "wait": 12,
@@ -159,7 +236,8 @@
       "equipment": [
         {
           "type": "kastrull_liten",
-          "ref": "hallon_kastrull"
+          "ref": "hallon_kastrull",
+          "after": "pralinask_fyra_smaker__cast"
         },
         {
           "type": "sil",
@@ -178,7 +256,7 @@
           "unit": "st"
         },
         {
-          "id": "dark_couverture",
+          "id": "dark_couverture_70",
           "amount": 55,
           "unit": "g"
         },
@@ -204,7 +282,7 @@
         }
       ],
       "steps": [
-        "Värm {{pralinask_fyra_smaker__raspberry_puree}} i den rengjorda {{eq:hallon_kastrull|def}} med {{whipping_cream}} och {{honey}}. Häll över finhackad {{dark_couverture}} och rör till en slät ganache.",
+        "Värm 47 g {{pralinask_fyra_smaker__raspberry_puree}} i den rengjorda {{eq:hallon_kastrull|def}} med {{whipping_cream}} och {{honey}}. Häll över {{dark_couverture_70}} (hacka knapparna om de är stora) och rör till en slät ganache.",
         "Tillsätt lite {{fine_ground_coffee}} och {{salt}}. Smaka av när ganachen har svalnat, så att kaffet inte tar över hallonen."
       ],
       "duration": 7,
@@ -225,8 +303,8 @@
     },
     {
       "id": "pralinask_fyra_smaker__lime_curd",
-      "name": "Gör limecurd",
-      "outputName": "Sval limecurd",
+      "name": "Gör lime- och flädercurd",
+      "outputName": "Sval lime- och flädercurd",
       "inputs": [
         {
           "id": "lime",
@@ -234,8 +312,13 @@
           "unit": "st"
         },
         {
+          "id": "elderflower_cordial",
+          "amount": 14,
+          "unit": "g"
+        },
+        {
           "id": "sugar",
-          "amount": 30,
+          "amount": 25,
           "unit": "g"
         },
         {
@@ -250,13 +333,13 @@
         },
         {
           "id": "cornstarch",
-          "amount": 0.5,
+          "amount": 1,
           "unit": "tsk"
         }
       ],
       "steps": [
-        "Vispa saft och finrivet skal från {{lime}} med {{sugar}}, {{egg}} och {{cornstarch}} i {{eq:curd_kastrull}}. Värm försiktigt under ständig omrörning tills krämen tjocknar; låt den inte stormkoka.",
-        "Ta {{eq:curd_kastrull|def}} från värmen, vispa i {{butter}}, sila och låt svalna. Bara ett tunt lager ska i pralinerna, så det kan bli curd över."
+        "Riv det gröna skalet från {{lime}} och väg upp ca 20 g pressad limesaft. Blanda med {{elderflower_cordial}} (outspädd), {{sugar}}, {{egg}} och {{cornstarch}} i {{eq:curd_kastrull}}.",
+        "Värm försiktigt under ständig omrörning tills krämen tjocknar och täcker baksidan av en sked. Låt den inte stormkoka. Ta av värmen, vispa i {{butter}}, sila och kyl övertäckt tills curden är sval och inte flyter ut när den spritsas."
       ],
       "duration": 10,
       "wait": 30,
@@ -265,7 +348,8 @@
       "equipment": [
         {
           "type": "kastrull_liten",
-          "ref": "curd_kastrull"
+          "ref": "curd_kastrull",
+          "after": "pralinask_fyra_smaker__cast"
         },
         {
           "type": "rivjarn",
@@ -280,64 +364,28 @@
       ]
     },
     {
-      "id": "pralinask_fyra_smaker__elderflower",
-      "name": "Gör fläderganache",
-      "outputName": "Sval fläderganache",
-      "inputs": [
-        {
-          "id": "white_chocolate",
-          "amount": 55,
-          "unit": "g"
-        },
-        {
-          "id": "whipping_cream",
-          "amount": 18,
-          "unit": "g"
-        },
-        {
-          "id": "elderflower_cordial",
-          "amount": 12,
-          "unit": "g"
-        }
-      ],
-      "steps": [
-        "Värm {{whipping_cream}} i den rengjorda {{eq:curd_kastrull|def}} med {{elderflower_cordial}} och häll över finhackad {{white_chocolate}}. Rör från mitten tills ganachen är jämn och låt den svalna till spritsbar konsistens."
-      ],
-      "duration": 7,
-      "wait": 25,
-      "tags": [],
-      "heat": "medel",
-      "equipment": [
-        {
-          "type": "kastrull_liten",
-          "ref": "curd_kastrull",
-          "transition": "wash",
-          "after": "pralinask_fyra_smaker__lime_curd"
-        },
-        {
-          "type": "skal_liten",
-          "ref": "fladerskal"
-        }
-      ]
-    },
-    {
       "id": "pralinask_fyra_smaker__saffron",
       "name": "Gör citron- och saffransganache",
       "outputName": "Sval citron- och saffransganache",
       "inputs": [
         {
-          "id": "dark_couverture",
+          "id": "dark_couverture_55",
           "amount": 75,
           "unit": "g"
         },
         {
           "id": "whipping_cream",
-          "amount": 40,
+          "amount": 38,
+          "unit": "g"
+        },
+        {
+          "id": "milk",
+          "amount": 18,
           "unit": "g"
         },
         {
           "id": "honey",
-          "amount": 5,
+          "amount": 3,
           "unit": "g"
         },
         {
@@ -352,13 +400,13 @@
         },
         {
           "id": "butter",
-          "amount": 10,
+          "amount": 18,
           "unit": "g"
         }
       ],
       "steps": [
-        "Värm {{whipping_cream}} med {{honey}}, {{saffron}} och finrivet gult skal från {{lemon}}. Dra från plattan och låt dra under lock i cirka tio minuter.",
-        "Värm blandningen igen och sila den över finhackad {{dark_couverture}}. Rör till en slät ganache, blanda i {{butter}} och låt svalna. Här spritsas ganachen direkt i skalen i stället för att först frysas och doppas."
+        "Värm {{whipping_cream}} och {{milk}} med {{honey}}, {{saffron}} och finrivet gult skal från {{lemon}}. Dra från plattan och låt dra under lock i cirka tio minuter.",
+        "Värm blandningen igen och sila den över {{dark_couverture_55}} (hacka knapparna om de är stora). Rör till en slät ganache, blanda i {{butter}} och låt svalna. Här spritsas ganachen direkt i skalen i stället för att först frysas och doppas."
       ],
       "duration": 10,
       "wait": 35,
@@ -367,7 +415,8 @@
       "equipment": [
         {
           "type": "kastrull_liten",
-          "ref": "saffran_kastrull"
+          "ref": "saffran_kastrull",
+          "after": "pralinask_fyra_smaker__cast"
         },
         {
           "type": "skal_liten",
@@ -384,11 +433,14 @@
           "transition": "wash",
           "after": "pralinask_fyra_smaker__lime_curd"
         }
+      ],
+      "tips": [
+        "Saffransmängden är ett avrundat riktvärde; 0,25 g är en halv vanlig påse på 0,5 g."
       ]
     },
     {
       "id": "pralinask_fyra_smaker__filled",
-      "name": "Fyll fyra grupper med tolv av varje",
+      "name": "Spritsa de fyra fyllningarna",
       "outputName": "Fyllda pralinskal, redo att lockas",
       "inputs": [
         {
@@ -412,11 +464,6 @@
           "unit": "st"
         },
         {
-          "id": "pralinask_fyra_smaker__elderflower",
-          "amount": 1,
-          "unit": "st"
-        },
-        {
           "id": "pralinask_fyra_smaker__saffron",
           "amount": 1,
           "unit": "st"
@@ -424,23 +471,23 @@
       ],
       "steps": [
         "Kontrollera att {{pralinask_fyra_smaker__shells}} är fasta och alla fyllningar är svala och spritsbara, högst ca 28 °C. Spritsa varje smak i sin märkta grupp med rena {{eq:spritspasar|pl}}.",
-        "Fyll tolv skal med {{pralinask_fyra_smaker__caramel}} och tolv med {{pralinask_fyra_smaker__raspberry_ganache}}. Ge nästa tolv ett tunt lager {{pralinask_fyra_smaker__lime_curd}} och toppa med {{pralinask_fyra_smaker__elderflower}}. Fyll de sista tolv med {{pralinask_fyra_smaker__saffron}}.",
+        "Fyll hela kolaformen (18 fack) med {{pralinask_fyra_smaker__caramel}}. Fyll två rader i den andra med {{pralinask_fyra_smaker__raspberry_ganache}} (12) och två rader i den tredje med {{pralinask_fyra_smaker__lime_curd}} (12). Spritsa {{pralinask_fyra_smaker__saffron}} i den sista raden i vardera av dem (12 tillsammans).",
         "Lämna 2–3 mm till kanten i alla fack. Torka av eventuella spill på formens kanter och låt fyllningarna sätta sig. Bocka av först när alla fyra fyllningar har satt sig och går att locka. Gå efter konsistensen, inte bara timern."
       ],
-      "duration": 18,
+      "duration": 20,
       "wait": 60,
       "tags": [],
       "equipment": [
         {
           "type": "pralinform",
           "ref": "pralinformar",
-          "count": 2,
+          "count": 3,
           "transition": "keep"
         },
         {
           "type": "spritspase",
           "ref": "spritspasar",
-          "count": 5
+          "count": 4
         },
         {
           "type": "digital_termometer",
@@ -464,17 +511,17 @@
         }
       ],
       "steps": [
-        "När {{pralinask_fyra_smaker__filled}} har satt sig, temperera om chokladen som sparades från gjutningen i {{eq:chokladskal|def}}. Använd samma temperaturkurva och kontrollera med {{eq:digital_termometer}}.",
+        "När {{pralinask_fyra_smaker__filled}} har satt sig, temperera om den sparade chokladen över vattenbad: smält till 48–50 °C, lyft av och rör ner de sparade 50 g torra chokladknapparna lite i taget. Rör och kyl på bänken till 27 °C. Värm kort över vattenbadet till 31–32 °C och gör ett nytt stelningstest. Använd {{eq:digital_termometer|def}}, ren och helt torr.",
         "Bred chokladen över {{eq:pralinformar|pldef}}, en i taget, skrapa av överskottet med {{eq:chokladskrapa}} och låt locken stelna helt. Bocka av först när locken är fasta och pralinerna är redo att tas ur formarna."
       ],
-      "duration": 14,
+      "duration": 23,
       "wait": 90,
       "tags": [],
       "equipment": [
         {
           "type": "pralinform",
           "ref": "pralinformar",
-          "count": 2,
+          "count": 3,
           "transition": "keep"
         },
         {
@@ -493,16 +540,17 @@
           "transition": "wash"
         },
         {
-          "type": "mikro",
-          "ref": "mikro",
+          "type": "kastrull_medelstor",
+          "ref": "vattenbad",
           "transition": "keep"
         }
-      ]
+      ],
+      "heat": "medellåg"
     },
     {
       "id": "pralinask_fyra_smaker",
       "name": "Pralinask: fyra smaker i samma gjutning",
-      "outputName": "48 praliner, 12 av varje smak",
+      "outputName": "54 praliner: 18 brynt smörkola och 12 av var och en av de andra tre smakerna",
       "inputs": [
         {
           "id": "pralinask_fyra_smaker__capped",
@@ -511,7 +559,7 @@
         }
       ],
       "steps": [
-        "Vänd formarna över en ren bricka med bakplåtspapper och knacka försiktigt ur {{pralinask_fyra_smaker__capped}}. Håll de fyra märkta grupperna åtskilda och lägg tolv av varje i asken.",
+        "Vänd formarna över en ren bricka med bakplåtspapper och knacka försiktigt ur {{pralinask_fyra_smaker__capped}}. Är bottnarna eftergivliga, prova att försiktigt trycka ut en pralin i taget. Håll de märkta smakerna åtskilda.",
         "Förvara pralinerna med curd och gräddganache svalt i en tät burk i kylen. Ta fram dem inför servering."
       ],
       "duration": 5,
@@ -523,7 +571,7 @@
         {
           "type": "pralinform",
           "ref": "pralinformar",
-          "count": 2,
+          "count": 3,
           "transition": "keep"
         }
       ]

@@ -2707,6 +2707,18 @@
       "tags": [
         "vegetables"
       ]
+    },
+    "dark_couverture_55": {
+      "name": "Mörk choklad ca 55 % (t.ex. Callebaut 811)",
+      "tags": [
+        "other"
+      ]
+    },
+    "dark_couverture_70": {
+      "name": "Mörk choklad ca 70 % (till hallon–kaffe)",
+      "tags": [
+        "other"
+      ]
     }
   }
 }

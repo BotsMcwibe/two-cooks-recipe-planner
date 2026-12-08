@@ -1,6 +1,6 @@
 import { AppState } from './core/state.js?v=20261113g27';
 import { parseHash, setHash } from './core/router.js?v=20261113g27';
-import { loadStaticData, RecipeRepository } from './data/loader.js?v=20261208yessy';
+import { loadStaticData, RecipeRepository } from './data/loader.js?v=20261208praliner54';
 import { AppShell } from './views/app-shell.js?v=20261113g27';
 import { RecipeChrome } from './views/recipe-selector.js?v=20261113g27';
 import { isScalable } from './utils/catalog-ui.js?v=20261113g27';

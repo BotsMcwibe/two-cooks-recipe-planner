@@ -50,8 +50,8 @@ export async function loadPortionEnergyKcal(ids) {
 export async function loadStaticData() {
   const [unitsRaw, ingredientsRaw, catalog, blendsRaw, equipmentRaw] = await Promise.all([
     fetchJSON('units.json?v=20261208yessy'),
-    fetchJSON('ingredients.json?v=20261208yessy'),
-    fetchJSON('catalog.json'),
+    fetchJSON('ingredients.json?v=20261208praliner54'),
+    fetchJSON('catalog.json?v=20261208praliner54'),
     fetchJSON('spice-blends.json?v=20261113g27').catch(() => ({ spices: [], blends: [] })),
     fetchJSON('equipment.json?v=20261208yessy').catch(() => null),
   ]);
@@ -126,7 +126,7 @@ export class RecipeRepository {
   async loadMaster(masterId) {
     if (this.cache.has(masterId)) return this.cache.get(masterId);
 
-    const recipeData = await fetchJSON(`recipes/${masterId}.json`);
+    const recipeData = await fetchJSON(`recipes/${masterId}.json${masterId === 'pralinask_fyra_smaker' ? '?v=20261208praliner54' : ''}`);
     const { resolveMap, outputMap } = this._createResolveMaps();
 
     const allNodes = [];

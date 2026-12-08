@@ -5598,7 +5598,7 @@
       "dessert",
       "protein:vegetarian"
     ],
-    "basePortions": 48,
+    "basePortions": 54,
     "scalable": false,
     "cuisine": "scandinavian",
     "allergens": [
@@ -5606,7 +5606,7 @@
       "egg"
     ],
     "difficulty": "hard",
-    "searchText": "48 praliner 12 av varje julgodis pralinask choklad tryffel smörkola hallon kaffe lime fläder citron saffran hantverk",
-    "totalMinutes": 308
+    "searchText": "54 praliner julgodis pralinask choklad smörkola hallon kaffe lime fläder citron saffran vattenbad gjutna",
+    "totalMinutes": 338
   }
 ]
