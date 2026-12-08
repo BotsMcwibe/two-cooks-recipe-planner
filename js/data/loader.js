@@ -1,6 +1,6 @@
 import { Unit } from '../models/unit.js';
 import { Ingredient } from '../models/ingredient.js';
-import { Recipe } from '../models/recipe.js?v=20261113g27';
+import { Recipe } from '../models/recipe.js?v=20261208yessy';
 import { equipmentVocab, setEquipmentVocab } from '../core/equipment.js?v=20261113g27';
 import { setKitchenDefaults } from '../core/kitchen-prefs.js?v=20261113g27';
 import { RecipeGraph } from '../core/recipe-graph.js?v=20261113g27';
@@ -49,11 +49,11 @@ export async function loadPortionEnergyKcal(ids) {
  */
 export async function loadStaticData() {
   const [unitsRaw, ingredientsRaw, catalog, blendsRaw, equipmentRaw] = await Promise.all([
-    fetchJSON('units.json?v=20261113g27'),
-    fetchJSON('ingredients.json?v=20261113g27'),
+    fetchJSON('units.json?v=20261208yessy'),
+    fetchJSON('ingredients.json?v=20261208yessy'),
     fetchJSON('catalog.json'),
     fetchJSON('spice-blends.json?v=20261113g27').catch(() => ({ spices: [], blends: [] })),
-    fetchJSON('equipment.json?v=20261113g27').catch(() => null),
+    fetchJSON('equipment.json?v=20261208yessy').catch(() => null),
   ]);
   if (equipmentRaw) {
     setEquipmentVocab(equipmentRaw);
@@ -93,7 +93,7 @@ export class RecipeRepository {
     this.unitMap = unitMap;
     this.spiceData = spiceData;
     this.baseIngredientMap = baseIngredientMap;
-    /** @type {Map<string, { graph: RecipeGraph, root: import('../models/recipe.js?v=20261113g27').Recipe, basePortions: number, resolveMap: object, outputMap: object }>} */
+    /** @type {Map<string, { graph: RecipeGraph, root: import('../models/recipe.js?v=20261208yessy').Recipe, basePortions: number, resolveMap: object, outputMap: object }>} */
     this.cache = new Map();
     /** @type {Map<string, object>} shared prep pack cache (raw JSON) */
     this.prepCache = new Map();

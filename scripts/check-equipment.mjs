@@ -93,7 +93,7 @@ function equipmentWordRe(types) {
 }
 
 // Rough volume model (ml). 1 g ≈ 1 ml; pieces use a typical weight.
-const UNIT_ML = { g: 1, kg: 1000, ml: 1, dl: 100, l: 1000, msk: 15, tsk: 5, krm: 1, skvätt: 10, nypa: 0, klick: 15,
+const UNIT_ML = { g: 1, g_helt_huvud: 1, kg: 1000, ml: 1, dl: 100, l: 1000, msk: 15, tsk: 5, krm: 1, skvätt: 10, nypa: 0, klick: 15,
   skiva: 30, bit: 50, klyfta: 5, förp: 50, påse: 50, pkt: 200, burk: 400, huvud: 400, kruka: 20, portioner: 200 };
 const PIECE_G = { garlic: 5, onion: 150, red_onion: 120, shallot: 40, cucumber: 300, tomato: 100, lemon: 100, organic_lemon: 100,
   lime: 70, carrot: 80, egg: 55, paprika: 150, apple: 150, pear: 150, fresh_chili: 10, zucchini: 250, mango: 300,
@@ -163,20 +163,22 @@ function checkRecipe(mid, data, ctx) {
   };
   const end = id => { const n = byId.get(id); return start(id) + (n.duration || 0) + (n.wait || 0); };
 
-  // Volume estimate (ml) of a node's contents
+  // Equipment must fit the whole batch. A drained input is used here but is
+  // not carried along when estimating the volume of a later node's inputs.
   const volMemo = new Map();
-  const vol = id => {
-    if (volMemo.has(id)) return volMemo.get(id);
-    volMemo.set(id, 0);
+  const vol = (id, retained = false) => {
+    const key = retained ? `${id}:retained` : id;
+    if (volMemo.has(key)) return volMemo.get(key);
+    volMemo.set(key, 0);
     const n = byId.get(id); let v = 0;
     const drained = /häll av|låt rinna av|sila av|i en sil|i ett durkslag/i.test((n.steps || []).join(' '));
     for (const i of n.inputs || []) {
-      if (drained && i.id === 'water') continue;
-      if (byId.has(i.id)) { if (!isResource(byId.get(i.id))) v += vol(i.id) * (i.amount || 0); continue; }
+      if (i.drained === true ? retained : drained && i.id === 'water') continue;
+      if (byId.has(i.id)) { if (!isResource(byId.get(i.id))) v += vol(i.id, true) * (i.amount || 0); continue; }
       const per = i.unit === 'st' ? (PIECE_G[i.id] ?? 100) : UNIT_ML[i.unit];
       if (per != null) v += per * (i.amount || 0);
     }
-    volMemo.set(id, v); return v;
+    volMemo.set(key, v); return v;
   };
 
   // Liquid (ml) added to a node: base liquids + liquid in cold derived inputs (a sauce mixed in a bowl)

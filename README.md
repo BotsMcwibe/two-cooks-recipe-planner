@@ -10,10 +10,11 @@ python3 server.py
 
 Open **http://localhost:8000** (serves the repository root; caching disabled).
 
-Validate recipe JSON:
+Validate recipe JSON and check portion scaling:
 
 ```bash
 node scripts/validate-recipes.mjs
+node scripts/test-portion-scaling.mjs
 ```
 
 ## GitHub Pages

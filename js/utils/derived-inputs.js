@@ -1,3 +1,5 @@
+import { formatNiceAmount } from './helpers.js';
+
 /**
  * Shared rule for showing amounts of derived step inputs (ingredients produced
  * by an earlier step, e.g. "Förvärmd ugn", "Hackad dill").
@@ -53,7 +55,7 @@ export function formatStepInputText(input, producers, formatAmount) {
   const info = derivedInputInfo(input, producers);
   if (info.derived) return info.split ? `${formatShare(info.share)} ${name}` : name;
   const abbr = input.unit ? input.unit.abbreviation : '';
-  const amt = formatAmount ? formatAmount(input.amount, abbr) : `${input.amount}${abbr ? ' ' + abbr : ''}`;
+  const amt = (formatAmount || formatNiceAmount)(input.amount, abbr);
   return `${amt} ${name}`;
 }
 

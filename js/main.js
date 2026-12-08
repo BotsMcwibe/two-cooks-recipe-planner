@@ -1,14 +1,14 @@
 import { AppState } from './core/state.js?v=20261113g27';
 import { parseHash, setHash } from './core/router.js?v=20261113g27';
-import { loadStaticData, RecipeRepository } from './data/loader.js?v=20261113g27';
+import { loadStaticData, RecipeRepository } from './data/loader.js?v=20261208yessy';
 import { AppShell } from './views/app-shell.js?v=20261113g27';
 import { RecipeChrome } from './views/recipe-selector.js?v=20261113g27';
 import { isScalable } from './utils/catalog-ui.js?v=20261113g27';
 import { BrowseView } from './views/browse-view.js?v=20261113g27';
 import { OverviewModal } from './views/overview-modal.js?v=20261113g27';
 import { FlowGraph } from './views/flow-graph.js?v=20261113g27';
-import { CookingView } from './views/cooking-view.js?v=20261113g27';
-import { ShoppingSidebar } from './views/shopping-view.js?v=20261113g27';
+import { CookingView } from './views/cooking-view.js?v=20261208yessy';
+import { ShoppingSidebar } from './views/shopping-view.js?v=20261208yessy';
 import { Timer } from './views/timer.js';
 import { spiceMixTogglesHtml } from './views/spice-mix-ui.js?v=20261113g27';
 import { setMixMissing } from './core/spice-prefs.js?v=20261113g27';
@@ -21,7 +21,7 @@ import * as Household from './core/household.js?v=20261113g27';
 import { AccountView } from './views/account-view.js?v=20261113g27';
 import { InboxView } from './views/inbox-view.js?v=20261113g27';
 import { WeekView } from './views/week-view.js?v=20261113g27';
-import { ShoppingPage } from './views/shopping-page.js?v=20261113g27';
+import { ShoppingPage } from './views/shopping-page.js?v=20261208yessy';
 import { renderCookExtras, bindCookExtras } from './views/journal-ui.js?v=20261113g27';
 import { initAuthUi } from './views/auth-ui.js?v=20261113g27';
 import { initThemeToggle } from './utils/theme.js?v=20261113g27';
@@ -76,6 +76,7 @@ async function bootstrap() {
   const chrome = new RecipeChrome(state, catalog);
 
   let current = null;
+  let lastScalablePortions = null;
   let loadToken = 0;
   /** Guard: ignore syncHash while applying a URL hash (avoids loops). */
   let applyingHash = false;
@@ -87,10 +88,16 @@ async function bootstrap() {
     const token = ++loadToken;
     const loaded = await repository.loadMaster(masterId);
     if (token !== loadToken) return null;
-    state.setBasePortions(loaded.basePortions);
+    const previous = current;
+    const wasFixed = previous && !isScalable(catalogById[previous.masterId]);
     const scalable = isScalable(catalogById[masterId]);
-    // Fixed-yield recipes (one cake per pan) always use basePortions.
-    if (!scalable && state.portionScale !== 1) state.portionScale = 1;
+    if (!scalable && previous && !wasFixed) {
+      lastScalablePortions = state.currentPortions;
+    }
+    state.setBasePortions(loaded.basePortions);
+    // A fixed batch yield (e.g. 48 pralines) is not a dinner portion choice.
+    if (!scalable) state.portionScale = 1;
+    else if (wasFixed) state.portionScale = (lastScalablePortions ?? loaded.basePortions) / loaded.basePortions;
     chrome.setScalable(scalable);
     current = loaded;
     return loaded;

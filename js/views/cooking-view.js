@@ -3,8 +3,8 @@ import { Scheduler } from '../models/scheduler.js?v=20261113g27';
 import { RecipeGraph } from '../core/recipe-graph.js?v=20261113g27';
 import { equipmentItemName, equipmentSummary, isResource, nodeEquipmentHtml, servingItems, stepHeatHtml } from '../core/equipment.js?v=20261113g27';
 import { kitchenProfile } from '../core/kitchen-prefs.js?v=20261113g27';
-import { formatNiceAmount } from '../utils/helpers.js';
-import { formatStepInputText, producerMap } from '../utils/derived-inputs.js?v=20261113g27';
+import { formatNiceAmount } from '../utils/helpers.js?v=20261208yessy';
+import { formatStepInputText, producerMap } from '../utils/derived-inputs.js?v=20261208yessy';
 import {
   allergenLabel,
   difficultyLabel,

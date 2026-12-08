@@ -1,5 +1,5 @@
 import { RecipeGraph, convertAmount } from './recipe-graph.js?v=20261113g27';
-import { formatNiceAmount } from '../utils/helpers.js';
+import { formatNiceAmount } from '../utils/helpers.js?v=20261208yessy';
 
 /**
  * Aggregates base ingredients from multiple recipes with unit conversion support.
@@ -40,8 +40,11 @@ export class ShoppingListAggregator {
     // Skip anything that isn't a base pantry ingredient
     if (!this.ingredientMap[ingredientId]) return;
 
-    // Weight ↔ volume for the same spice (homemade-mix grams vs a recipe's tsk): merge into the existing row
-    for (const entry of this.aggregated.values()) {
+    // The converter's fallback is for dry spices, not dairy, syrup or other groceries.
+    // Keep original units separate if we do not have a suitable conversion.
+    const dryConvertible = this.ingredientMap[ingredientId].hasTag('spices')
+      || ['sugar', 'brown_sugar', 'powdered_sugar'].includes(ingredientId);
+    for (const entry of dryConvertible ? this.aggregated.values() : []) {
       if (entry.ingredientId === ingredientId && !entry.unit.isCompatibleWith(unit)) {
         if (entry.unit.type === 'weight' && unit.type === 'volume') {
           const back = convertAmount(entry.amount, entry.unit, unit, ingredientId);

@@ -6,8 +6,8 @@
  * with, per ingredient, which recipes it comes from (amount per recipe when
  * split). Items can be checked off; that is kept locally per list.
  */
-import { ShoppingListAggregator } from '../core/shopping-list.js?v=20261113g27';
-import { formatNiceAmount } from '../utils/helpers.js';
+import { ShoppingListAggregator } from '../core/shopping-list.js?v=20261208yessy';
+import { formatNiceAmount } from '../utils/helpers.js?v=20261208yessy';
 import { escapeAttr, escapeHtml, isPantryIngredient, isScalable } from '../utils/catalog-ui.js?v=20261113g27';
 import { likelyHave, HAVE_BADGE } from '../core/pantry-have.js?v=20261113g27';
 import { encodeShoppingList, decodeShoppingList, shareUrl, checkedItems, setChecked, clearChecked } from '../core/shopping-link.js?v=20261113g27';

@@ -1,5 +1,5 @@
-import { ShoppingListAggregator } from '../core/shopping-list.js?v=20261113g27';
-import { formatNiceAmount } from '../utils/helpers.js';
+import { ShoppingListAggregator } from '../core/shopping-list.js?v=20261208yessy';
+import { formatNiceAmount } from '../utils/helpers.js?v=20261208yessy';
 import { escapeAttr, escapeHtml, isPantryIngredient, isScalable } from '../utils/catalog-ui.js?v=20261113g27';
 import { likelyHave, HAVE_BADGE } from '../core/pantry-have.js?v=20261113g27';
 
@@ -14,7 +14,7 @@ export class ShoppingSidebar {
    * @param {object} unitMap
    * @param {object} baseIngredientMap
    * @param {object} tagsData
-   * @param {import('../data/loader.js?v=20261113g27').RecipeRepository} repository
+   * @param {import('../data/loader.js?v=20261208yessy').RecipeRepository} repository
    */
   constructor(state, catalog, unitMap, baseIngredientMap, tagsData, repository) {
     this.state = state;
